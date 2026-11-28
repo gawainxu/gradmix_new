@@ -203,7 +203,8 @@ def set_loader(opt):
 def set_model(opt):
 
     if opt.model == "basic_cnn":
-        model = basic_CNN(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
+        model = basic_CNN(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                          num_classes=opt.num_classes)
         linear = None
 
     if opt.method == "SimCLR_CE":
