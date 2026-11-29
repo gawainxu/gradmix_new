@@ -172,6 +172,7 @@ if __name__ == "__main__":
             print(i)
             c_features = np.array(c_features)
             downsampled_data = downsample_data(c_features, downsample_ratio=opt.downsample_ratio)
+            print("downsampled_data")
             dawnsampled_label = np.array([int(i)] * len(downsampled_data))
             new_features_inlier = np.concatenate((new_features_inlier, downsampled_data), axis=0)
             new_labels_inlier = np.concatenate((new_labels_inlier, dawnsampled_label), axis=0)
