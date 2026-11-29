@@ -26,7 +26,7 @@ import torch
 def parse_option():
     parser = argparse.ArgumentParser('argument for visulization')
     parser.add_argument("--inlier_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_18256_old_augmented_train")
+                        default="/features2/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_18256_old_augmented_train")
     parser.add_argument("--outlier_features_path", type=str,
                         default=None)
     parser.add_argument("--inlier_features_path1", type=str, default=None)
