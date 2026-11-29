@@ -130,7 +130,7 @@ def normalFeatureReading(data_loader, model, linear_model, opt, r):
     outputs_linear = []
     labels = []
 
-    for i, (img, _) in enumerate(data_loader):
+    for i, (img, label) in enumerate(data_loader):
         
         print(i)
         if i > 50000:
@@ -146,7 +146,7 @@ def normalFeatureReading(data_loader, model, linear_model, opt, r):
         else:
             outputs_backbone.append(output.detach().numpy())
 
-        labels.append(r)
+        labels.append(label.numpy())
 
     with open(opt.save_path, "wb") as f:
         pickle.dump((outputs_backbone, outputs_linear, labels), f)
@@ -155,9 +155,9 @@ def normalFeatureReading(data_loader, model, linear_model, opt, r):
 def set_data(opt, classes=[]):
 
     if opt.if_train == "train" or opt.if_train == "full":
-        datasets = get_train_datasets(opt)
+        datasets = get_train_datasets(opt, classes=classes)
     elif opt.if_train == "test_known":
-        datasets = get_test_datasets(opt)
+        datasets = get_test_datasets(opt, classes=classes)
     elif opt.if_train == "test_unknown":
         datasets = get_outlier_datasets(opt)
 
