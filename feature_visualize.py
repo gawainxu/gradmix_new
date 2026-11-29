@@ -70,6 +70,7 @@ def sortFeatures(mixedFeatures, labels, num_classes):
     print("mixedFeatures", np.array(mixedFeatures).shape)
 
     for i, l in enumerate(labels):
+        print("label", l)
         l = l.item()
         feature = mixedFeatures[i]
         feature = feature.reshape([-1])
