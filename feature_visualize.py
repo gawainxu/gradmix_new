@@ -38,7 +38,7 @@ def parse_option():
                         default="/plots/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_18256_old_augmented_test_known_tsne.pdf")
     parser.add_argument("--reduced_len", type=int, default=30)
     parser.add_argument("--ensemble_features", type=bool, default=False)
-    parser.add_argument("--downsample_ratio", type=int, default=None)
+    parser.add_argument("--downsample_ratio", type=int, default=50)
 
     opt = parser.parse_args()
     opt.main_dir = os.getcwd()
