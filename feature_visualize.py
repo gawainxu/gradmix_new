@@ -11,6 +11,7 @@ import argparse
 import numpy as np
 import random
 from sklearn.manifold import TSNE
+from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from matplotlib.colors import ListedColormap
 import matplotlib.colors as mcolors
@@ -19,7 +20,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 import pickle
-
 import torch
 
 
@@ -144,19 +144,19 @@ if __name__ == "__main__":
     opt = parse_option()
 
     with open(opt.inlier_features_path, "rb") as f:
-        features_inliers_head, labels_inliers = pickle.load(f)  # features_inliers_backbone, _,
+        features_inliers_head, _, labels_inliers = pickle.load(f)  # features_inliers_backbone, _,
         features_inliers_head = np.squeeze(np.array(features_inliers_head))
         # features_inliers_backbone = np.squeeze(np.array(features_inliers_backbone))
 
     if opt.inlier_features_path1 is not None:
         with open(opt.inlier_features_path1, "rb") as f:
-            features_inliers_head1, labels_inliers1 = pickle.load(f)
+            features_inliers_head1, _, labels_inliers1 = pickle.load(f)
             features_inliers_head1 = np.squeeze(np.array(features_inliers_head1))
         features_inliers_head = np.concatenate((features_inliers_head, features_inliers_head1), axis=1)
 
         if opt.inlier_features_path2 is not None:
             with open(opt.inlier_features_path2, "rb") as f:
-                features_inliers_head2, labels_inliers2 = pickle.load(f)
+                features_inliers_head2, _, labels_inliers2 = pickle.load(f)
                 features_inliers_head2 = np.squeeze(np.array(features_inliers_head2))
             features_inliers_head = np.concatenate((features_inliers_head, features_inliers_head2), axis=1)
 
@@ -183,20 +183,20 @@ if __name__ == "__main__":
 
     if opt.outlier_features_path is not None:
         with open(opt.outlier_features_path, "rb") as f:
-            features_outliers_head, labels_outliers = pickle.load(f)
+            features_outliers_head, _, labels_outliers = pickle.load(f)
             features_outliers_head = np.squeeze(np.array(features_outliers_head))
             labels_outliers = np.squeeze(np.array(labels_outliers))
 
         if opt.outlier_features_path1 is not None:
             with open(opt.outlier_features_path1, "rb") as f:
-                features_outliers_head1, labels_outliers1 = pickle.load(f)
+                features_outliers_head1, _, labels_outliers1 = pickle.load(f)
                 features_outliers_head1 = np.squeeze(np.array(features_outliers_head1))
                 labels_outliers1 = np.squeeze(np.array(labels_outliers1))
             features_outliers_head = np.concatenate((features_outliers_head, features_outliers_head1), axis=1)
 
             if opt.outlier_features_path2 is not None:
                 with open(opt.outlier_features_path2, "rb") as f:
-                    features_outliers_head2, labels_outliers2 = pickle.load(f)
+                    features_outliers_head2, _, labels_outliers2 = pickle.load(f)
                     features_outliers_head2 = np.squeeze(np.array(features_outliers_head2))
                     labels_outliers2 = np.squeeze(np.array(labels_outliers2))
                 features_outliers_head = np.concatenate((features_outliers_head, features_outliers_head2), axis=1)
