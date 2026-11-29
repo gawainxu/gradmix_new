@@ -81,9 +81,9 @@ def sortFeatures(mixedFeatures, labels, num_classes):
 
 def downsample_data(ori_data, downsample_ratio):
 
-    num_clusters = int(len(ori_data) / downsample_ratio)
-    km = KMeans(n_clusters=num_clusters, random_state=0).fit(ori_data)
-    downsampled_data = km.cluster_centers_
+    #num_clusters = int(len(ori_data) / downsample_ratio)
+    #km = KMeans(n_clusters=num_clusters, random_state=0).fit(ori_data)
+    downsampled_data = ori_data[::downsample_ratio, :] #km.cluster_centers_
 
     return downsampled_data
 
