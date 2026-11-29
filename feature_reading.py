@@ -133,12 +133,11 @@ def normalFeatureReading(data_loader, model, linear_model, opt):
     for i, (img, label) in enumerate(data_loader):
         
         print(i)
-        if i > 100000:
+        if i > 50000:
             break
         img = img.float()
-        if opt.method == "SupCon" or opt.method == "SimCLR":
-            output = model(img)
-            output = torch.squeeze(output)
+        output = model(img)
+        output = torch.squeeze(output)
 
         if linear_model is not None:
             linear_output = linear_model(model.encoder(img))
@@ -151,7 +150,6 @@ def normalFeatureReading(data_loader, model, linear_model, opt):
 
     with open(opt.save_path, "wb") as f:
         pickle.dump((outputs_backbone, outputs_linear, labels), f)
-
 
 
 def set_data(opt, classes=[]):
