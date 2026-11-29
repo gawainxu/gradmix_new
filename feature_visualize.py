@@ -31,16 +31,16 @@ from util import feature_stats
 def parse_option():
     parser = argparse.ArgumentParser('argument for visulization')
     parser.add_argument("--inlier_features_path", type=str,
-                        default="/features/FUB_simCNN_vanilia__SimCLR_1.0_0.0_0.1_trail_0_128_128_600_train")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_18256_old_augmented_train")
     parser.add_argument("--outlier_features_path", type=str,
-                        default="/features/FUB_simCNN_vanilia__SimCLR_1.0_0.0_0.1_trail_0_128_128_600_test_unknown")
+                        default=None)
     parser.add_argument("--inlier_features_path1", type=str, default=None)
     parser.add_argument("--outlier_features_path1", type=str, default=None)
     parser.add_argument("--inlier_features_path2", type=str, default=None)
     parser.add_argument("--outlier_features_path2", type=str, default=None)
-    parser.add_argument("--num_classes", type=int, default=3)
+    parser.add_argument("--num_classes", type=int, default=16)
     parser.add_argument("--save_path", type=str,
-                        default="/plots/FUB_simCNN_vanilia__SimCLR_1.0_0.0_0.1_trail_0_128_128_600_test_unknown_tsne.pdf")
+                        default="/plots/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_18256_old_augmented_train_tsne.pdf")
     parser.add_argument("--reduced_len", type=int, default=30)
     parser.add_argument("--ensemble_features", type=bool, default=False)
     parser.add_argument("--downsample_ratio", type=int, default=None)
@@ -123,26 +123,21 @@ if __name__ == "__main__":
     opt = parse_option()
 
     with open(opt.inlier_features_path, "rb") as f:
-        features_inliers_head, features_inliers_backbone, _, labels_inliers = pickle.load(
-            f)  # features_inliers_backbone, _,
+        features_inliers_head, labels_inliers = pickle.load(f)  # features_inliers_backbone, _,
         features_inliers_head = np.squeeze(np.array(features_inliers_head))
         # features_inliers_backbone = np.squeeze(np.array(features_inliers_backbone))
 
     if opt.inlier_features_path1 is not None:
         with open(opt.inlier_features_path1, "rb") as f:
-            features_inliers_head1, features_inliers_backbone1, _, labels_inliers1 = pickle.load(f)
+            features_inliers_head1, labels_inliers1 = pickle.load(f)
             features_inliers_head1 = np.squeeze(np.array(features_inliers_head1))
-            features_inliers_backbone1 = np.squeeze(np.array(features_inliers_backbone1))
         features_inliers_head = np.concatenate((features_inliers_head, features_inliers_head1), axis=1)
-        # features_inliers_backbone = np.concatenate((features_inliers_backbone, features_inliers_backbone1), axis=1)
 
         if opt.inlier_features_path2 is not None:
             with open(opt.inlier_features_path2, "rb") as f:
-                features_inliers_head2, features_inliers_backbone2, _, labels_inliers2 = pickle.load(f)
-                features_inliers_backbone2 = np.squeeze(np.array(features_inliers_backbone2))
+                features_inliers_head2, labels_inliers2 = pickle.load(f)
                 features_inliers_head2 = np.squeeze(np.array(features_inliers_head2))
             features_inliers_head = np.concatenate((features_inliers_head, features_inliers_head2), axis=1)
-            # features_inliers_backbone = np.concatenate((features_inliers_backbone, features_inliers_backbone2), axis=1)
 
     # features_inliers, removed_ind = find_dominant(features_inliers, opt.reduced_len)
     # if opt.ensemble_features is True:
@@ -167,33 +162,24 @@ if __name__ == "__main__":
 
     if opt.outlier_features_path is not None:
         with open(opt.outlier_features_path, "rb") as f:
-            features_outliers_head, features_outliers_backbone, _, labels_outliers = pickle.load(f)
+            features_outliers_head, labels_outliers = pickle.load(f)
             features_outliers_head = np.squeeze(np.array(features_outliers_head))
-            features_outliers_backbone = np.squeeze(np.array(features_outliers_backbone))
             labels_outliers = np.squeeze(np.array(labels_outliers))
 
         if opt.outlier_features_path1 is not None:
             with open(opt.outlier_features_path1, "rb") as f:
-                features_outliers_head1, features_outliers_backbone1, _, labels_outliers1 = pickle.load(f)
+                features_outliers_head1, labels_outliers1 = pickle.load(f)
                 features_outliers_head1 = np.squeeze(np.array(features_outliers_head1))
-                features_outliers_backbone1 = np.squeeze(np.array(features_outliers_backbone1))
                 labels_outliers1 = np.squeeze(np.array(labels_outliers1))
             features_outliers_head = np.concatenate((features_outliers_head, features_outliers_head1), axis=1)
-            features_outliers_backbone = np.concatenate((features_outliers_backbone, features_outliers_backbone1),
-                                                        axis=1)
 
             if opt.outlier_features_path2 is not None:
                 with open(opt.outlier_features_path2, "rb") as f:
-                    features_outliers_head2, features_outliers_backbone2, _, labels_outliers2 = pickle.load(f)
+                    features_outliers_head2, labels_outliers2 = pickle.load(f)
                     features_outliers_head2 = np.squeeze(np.array(features_outliers_head2))
-                    features_outliers_backbone2 = np.squeeze(np.array(features_outliers_backbone2))
                     labels_outliers2 = np.squeeze(np.array(labels_outliers2))
                 features_outliers_head = np.concatenate((features_outliers_head, features_outliers_head2), axis=1)
-                features_outliers_backbone = np.concatenate((features_outliers_backbone, features_outliers_backbone2),
-                                                            axis=1)
 
-        if opt.ensemble_features is True:
-            features_outliers_head = np.concatenate((features_outliers_backbone, features_outliers_head), axis=1)
         features_outliers_head = np.repeat(features_outliers_head, 1, axis=0)
         labels_outliers = np.repeat(labels_outliers, 1, axis=0)
         features_test = np.concatenate((features_inliers_head, features_outliers_head), axis=0)
