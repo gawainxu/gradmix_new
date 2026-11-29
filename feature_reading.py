@@ -124,13 +124,13 @@ def load_model(opt):
         return model, None
 
 
-def normalFeatureReading(data_loader, model, linear_model, opt):
+def normalFeatureReading(data_loader, model, linear_model, opt, r):
     
     outputs_backbone = []
     outputs_linear = []
     labels = []
 
-    for i, (img, label) in enumerate(data_loader):
+    for i, (img, _) in enumerate(data_loader):
         
         print(i)
         if i > 50000:
@@ -146,7 +146,7 @@ def normalFeatureReading(data_loader, model, linear_model, opt):
         else:
             outputs_backbone.append(output.detach().numpy())
 
-        labels.append(label.numpy())
+        labels.append(r)
 
     with open(opt.save_path, "wb") as f:
         pickle.dump((outputs_backbone, outputs_linear, labels), f)
@@ -182,7 +182,7 @@ if __name__ == "__main__":
 
             dataloader = DataLoader(datasets, batch_size=1, shuffle=False, sampler=None,
                                     num_workers=0)
-            normalFeatureReading(dataloader, model, linear_model, opt)
+            normalFeatureReading(dataloader, model, linear_model, opt, r)
 
         featureMerge(featurePaths, opt.save_path_all)
 
