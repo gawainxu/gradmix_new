@@ -83,9 +83,9 @@ def downsample_data(ori_data, downsample_ratio):
 
     #num_clusters = int(len(ori_data) / downsample_ratio)
     #km = KMeans(n_clusters=num_clusters, random_state=0).fit(ori_data)
-    downsampled_data = ori_data[::downsample_ratio, :] #km.cluster_centers_
+    #downsampled_data = km.cluster_centers_
 
-    return downsampled_data
+    return ori_data[::downsample_ratio, :]
 
 
 def pca(inMat, nComponents):
@@ -171,6 +171,7 @@ if __name__ == "__main__":
         for i, c_features in enumerate(sorted_features):
             print(i)
             c_features = np.array(c_features)
+            print("c_features", c_features.shape)
             downsampled_data = downsample_data(c_features, downsample_ratio=opt.downsample_ratio)
             print("downsampled_data")
             dawnsampled_label = np.array([int(i)] * len(downsampled_data))
