@@ -21,11 +21,6 @@ import pandas as pd
 import pickle
 
 import torch
-import torch.nn as nn
-
-from manipulate_features import find_dominant
-from datautil import sortFeatures, downsample_data
-from util import feature_stats
 
 
 def parse_option():
@@ -65,6 +60,32 @@ def parse_option():
         opt.outlier_features_path2 = opt.main_dir + opt.outlier_features_path2
 
     return opt
+
+
+def sortFeatures(mixedFeatures, labels, num_classes):
+    sortedFeatures = []
+    for i in range(num_classes):
+        sortedFeatures.append([])
+
+    print("mixedFeatures", np.array(mixedFeatures).shape)
+
+    for i, l in enumerate(labels):
+        l = l.item()
+        feature = mixedFeatures[i]
+        feature = feature.reshape([-1])
+        sortedFeatures[l].append(feature)
+
+    # Attention the #samples for each class are different
+    return sortedFeatures
+
+
+def downsample_data(ori_data, downsample_ratio):
+
+    num_clusters = int(len(ori_data) / downsample_ratio)
+    km = KMeans(n_clusters=num_clusters, random_state=0).fit(ori_data)
+    downsampled_data = km.cluster_centers_
+
+    return downsampled_data
 
 
 def pca(inMat, nComponents):
