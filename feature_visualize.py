@@ -26,7 +26,7 @@ import torch
 def parse_option():
     parser = argparse.ArgumentParser('argument for visulization')
     parser.add_argument("--inlier_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_0.0_1.0_0.05_trail_0_128_256_18256_old_augmented_train")
+                        default="/features2/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_18256_old_augmented_train")
     parser.add_argument("--outlier_features_path", type=str,
                         default=None)
     parser.add_argument("--inlier_features_path1", type=str, default=None)
@@ -35,7 +35,7 @@ def parse_option():
     parser.add_argument("--outlier_features_path2", type=str, default=None)
     parser.add_argument("--num_classes", type=int, default=16)
     parser.add_argument("--save_path", type=str,
-                        default="/plots/paderborn_basic_cnn_vanilia__SimCLR_0.0_1.0_0.05_trail_0_128_256_18256_old_augmented_train_tsne.pdf")
+                        default="/plots/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_18256_old_augmented_train_tsne.pdf")
     parser.add_argument("--reduced_len", type=int, default=30)
     parser.add_argument("--ensemble_features", type=bool, default=False)
     parser.add_argument("--downsample_ratio", type=int, default=50)
