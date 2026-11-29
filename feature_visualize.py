@@ -210,19 +210,8 @@ if __name__ == "__main__":
         features_test = features_inliers_head
         labels_test = labels_inliers
 
-    # centers = class_centers(sorted_features)
-    # closest_similarities_inliers = center_similarity(features_inliers, centers)
-    # closest_similarities_outliers = center_similarity(features_outliers, centers)
-    # print("Average Similarity Inliers: ", np.mean(np.array(closest_similarities_inliers)))
-    # print("Average Similarity Outliers: ", np.mean(np.array(closest_similarities_outliers)))
 
-    """    
-    indices = range(len(features_test))
-    indices = random.sample(indices, 5000)    # 5000
-    features_test = features_test[indices]
-    labels_test = labels_test[indices]
-    """
-
+    print(type(features_test), features_test.shape)
     features_SNE = np.empty([0, 2])
     features = pca(np.squeeze(np.array(features_test)), 50)
     features = tSNE(features, 2)
