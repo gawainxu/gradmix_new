@@ -203,7 +203,7 @@ def train(train_loader, model, criterion, optimizer, epoch, opt):
        
         bsz = labels.shape[0]
         
-        logits = model(images, return_embedding=False)
+        logits, _ = model(images, return_embedding=False)
         loss = criterion(logits, labels)
         losses.update(loss.item())
 

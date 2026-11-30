@@ -183,8 +183,6 @@ class BearingContrastiveViews:
             max_start = x.shape[-1] - self.crop_length
             start = torch.randint(max_start + 1, ()).item()
             view = x[:, start : start + self.crop_length].clone()
-        else:
-            view = x.clone()
 
         if "scale" in self.mode and torch.rand(()).item() < self.gain_prob:
             gain = view.new_empty(()).uniform_(*self.gain_range)
@@ -196,6 +194,9 @@ class BearingContrastiveViews:
             rms = centered.square().mean(dim=-1, keepdim=True).sqrt()
             noise_std = rms * 10.0 ** (-snr_db / 20.0)
             view = view + torch.randn_like(view) * noise_std
+
+        if "none" in self.mode:
+            view = x.clone()
 
         return view
 
