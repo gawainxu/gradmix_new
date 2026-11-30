@@ -124,7 +124,7 @@ def load_model(opt):
         return model, None
 
 
-def normalFeatureReading(data_loader, model, linear_model, opt, r):
+def normalFeatureReading(data_loader, model, linear_model, opt):
     
     outputs_backbone = []
     outputs_linear = []
@@ -182,7 +182,7 @@ if __name__ == "__main__":
 
             dataloader = DataLoader(datasets, batch_size=1, shuffle=False, sampler=None,
                                     num_workers=0)
-            normalFeatureReading(dataloader, model, linear_model, opt, r)
+            normalFeatureReading(dataloader, model, linear_model, opt)
 
         featureMerge(featurePaths, opt.save_path_all)
 
