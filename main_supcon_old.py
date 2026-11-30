@@ -434,10 +434,10 @@ def train(train_loader, model, linear, criterion1, criterion2, optimizer, epoch,
 
         elif opt.method == 'SimCLR_CE':
             features, logits = model(images, return_embedding=False)
+            labels_linear = torch.cat((labels, labels), 0)
             features1, features2 = torch.split(features, [bsz, bsz], dim=0)
-            logits1, logits2 = torch.split(features, [bsz, bsz], dim=0)
             features = torch.cat([features1.unsqueeze(1), features2.unsqueeze(1)], dim=1)
-            loss_sup = loss1 = criterion1(logits1, labels)
+            loss_sup = loss1 = criterion1(logits, labels_linear)
             loss_ssl = loss2 = criterion2(features)
             loss = opt.method_gama * loss_sup + opt.method_lam * loss_ssl
 
