@@ -180,10 +180,12 @@ class BearingContrastiveViews:
             view = x[:, start : start + self.crop_length].clone()
 
         if "scale" in self.mode and torch.rand(()).item() < self.gain_prob:
+            view = x.clone()
             gain = view.new_empty(()).uniform_(*self.gain_range)
             view = view * gain
 
         if "noise" in self.mode and torch.rand(()).item() < self.noise_prob:
+            view = x.clone()
             snr_db = view.new_empty(()).uniform_(*self.snr_db_range)
             centered = view - view.mean(dim=-1, keepdim=True)
             rms = centered.square().mean(dim=-1, keepdim=True).sqrt()
