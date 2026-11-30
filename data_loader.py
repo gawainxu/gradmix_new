@@ -175,16 +175,19 @@ class BearingContrastiveViews:
     def _make_view(self, x):
 
         if "crop" in self.mode:
+            print(self.mode)
             max_start = x.shape[-1] - self.crop_length
             start = torch.randint(max_start + 1, ()).item()
             view = x[:, start : start + self.crop_length].clone()
 
         if "scale" in self.mode:
+            print(self.mode)
             view = x.clone()
             gain = view.new_empty(()).uniform_(*self.gain_range)
             view = view * gain
 
         if "noise" in self.mode:
+            print(self.mode)
             view = x.clone()
             snr_db = view.new_empty(()).uniform_(*self.snr_db_range)
             centered = view - view.mean(dim=-1, keepdim=True)
@@ -193,6 +196,7 @@ class BearingContrastiveViews:
             view = view + torch.randn_like(view) * noise_std
 
         if "none" in self.mode:
+            print(self.mode)
             view = x.clone()
 
         return view
