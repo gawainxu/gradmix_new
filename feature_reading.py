@@ -26,6 +26,7 @@ from datautil import get_train_datasets, get_test_datasets, get_outlier_datasets
 
 torch.multiprocessing.set_sharing_strategy('file_system')
 
+breaks = {"paderborn": {"train": 50000, "test_known": 10000, "test_unknown": 16000}}
 
 def parse_option():
 
@@ -85,6 +86,7 @@ def parse_option():
     elif platform.system() == 'Linux':
         opt.model_name = opt.model_path.split("/")[-2]
     opt.save_path_all = opt.feature_save + opt.model_name + "_" + opt.if_train
+    opt.reading_break = breaks[opt.datasets][opt.if_train]
 
     return opt
 
@@ -133,7 +135,7 @@ def normalFeatureReading(data_loader, model, linear_model, opt):
     for i, (img, label) in enumerate(data_loader):
         
         print(i)
-        if i > 50000:
+        if i > opt.reading_break:
             break
         img = img.float()
         output = model(img)
@@ -188,7 +190,7 @@ if __name__ == "__main__":
 
     else:
         datasets = set_data(opt)
-        dataloader = DataLoader(datasets, batch_size=1, shuffle=False, sampler=None,
+        dataloader = DataLoader(datasets, batch_size=1, shuffle=True, sampler=None,
                                 num_workers=0)
         opt.save_path = opt.save_path_all
         normalFeatureReading(dataloader, model, linear_model, opt)
