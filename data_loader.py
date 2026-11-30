@@ -186,7 +186,7 @@ class BearingContrastiveViews:
         else:
             view = x.clone()
 
-        if self.mode != "crop" and torch.rand(()).item() < self.gain_prob:
+        if self.mode != "crop" or self.mode != "none" and torch.rand(()).item() < self.gain_prob:
             gain = view.new_empty(()).uniform_(*self.gain_range)
             view = view * gain
 
