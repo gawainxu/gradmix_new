@@ -164,7 +164,7 @@ class BearingContrastiveViews:
         gain_prob=0.5,
         noise_prob=0.5,
     ):
-        if mode not in {"crop", "crop_scale",
+        if mode not in {"none", "crop", "crop_scale",
                         "crop_scale_noise", "scale_noise"}:
             raise ValueError(f"Unknown augmentation mode: {mode}")
         if crop_length < 1:
