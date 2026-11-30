@@ -253,7 +253,7 @@ def test(test_loader, model, criterion, opt):
 
         bsz = labels.shape[0]
 
-        logits = model(images, return_embedding=False)
+        logits, _ = model(images, return_embedding=False)
         loss = criterion(logits, labels)
         losses.update(loss.item())
         acc = accuracy(logits, labels, topk=(1, 5))
