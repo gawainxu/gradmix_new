@@ -18,7 +18,7 @@ import pickle
 
 
 from networks.resnet_big import SupConResNet, LinearClassifier
-from networks.ts_models import basic_CNN
+from networks.ts_models import basic_CNN, basic_CNN_dilation
 from featureMerge import featureMerge
 
 from torch.utils.data import DataLoader
@@ -98,6 +98,9 @@ def load_model(opt):
     elif opt.model == "basic_cnn":
         model = basic_CNN(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                           num_classes=opt.n_cls)
+    elif opt.model == "basic_cnn_dilated":
+        model = basic_CNN_dilation(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                   num_classes=opt.n_cls, dilations=(1, 8))
 
     ckpt = torch.load(opt.model_path, map_location='cpu')
     state_dict = ckpt['model']
