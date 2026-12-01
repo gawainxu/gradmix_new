@@ -11,7 +11,7 @@ import torch.backends.cudnn as cudnn
 from util import AverageMeter
 from util import adjust_learning_rate, warmup_learning_rate, accuracy
 from util import set_optimizer, save_model
-from networks.ts_models import basic_CNN, LinearClassifier
+from networks.ts_models import basic_CNN, basic_CNN_dilation, LinearClassifier
 from networks.resnet_big import SupConResNet
 from datautil import osr_splits_inliers
 from datautil import get_test_datasets, get_train_datasets
@@ -131,7 +131,10 @@ def set_model(opt):
         model = SupConResNet(name=opt.model, feat_dim=opt.feat_dim, in_channels=opt.num_channels)
     elif opt.model == "basic_cnn":
         model = basic_CNN(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
-                          num_classes=opt.num_classes)                                                                          # num_classes=opt.num_classes
+                          num_classes=opt.num_classes)
+    elif opt.model == "basic_cnn_dilated":
+        model = basic_CNN_dilation(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                   num_classes=opt.num_classes, dilations=(1, 8))
 
     if opt.backbone_model_path is not None:
         model = load_model(model, opt.backbone_model_path)
