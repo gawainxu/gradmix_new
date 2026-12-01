@@ -16,7 +16,7 @@ from util import adjust_learning_rate
 from util import set_optimizer, save_model
 from datautil import vanilla_mixup, salient_cutmix, vanilla_cutmix
 from datautil import num_inlier_classes_mapping
-from networks.ts_models import basic_CNN
+from networks.ts_models import basic_CNN, basic_CNN_dilation
 
 from losses import SupConLoss
 from datautil import get_train_datasets, get_test_datasets
@@ -206,6 +206,10 @@ def set_model(opt):
     if opt.model == "basic_cnn":
         model = basic_CNN(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                           num_classes=opt.num_classes)
+        linear = None
+    elif opt.model == "basic_cnn_dilated":
+        model = basic_CNN_dilation(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                   num_classes=opt.num_classes, dilations=(1, 8))
         linear = None
 
     if opt.method == "SimCLR_CE":
