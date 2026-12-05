@@ -157,7 +157,7 @@ class paderborn_machine(data.Dataset):
 class BearingContrastiveViews:
     def __init__(
         self,
-        crop_length=18256,
+        crop_length=4096,
         mode="scale_noise",
         gain_range=(0.9, 1.1),
         snr_db_range=(25.0, 35.0),
