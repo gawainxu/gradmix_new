@@ -155,7 +155,7 @@ def KNN_logits(testing_features, sorted_exemplar_features):
     #testing_features = testing_features / np.linalg.norm(testing_features, axis=1)[:, np.newaxis]  ####
 
     for idx, testing_feature in enumerate(testing_features):
-        print(idx)
+        #print(idx)
         similarity_logits = []
         for training_features_c in sorted_exemplar_features:
             
