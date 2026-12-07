@@ -66,8 +66,8 @@ def parse_option():
     parser.add_argument("--if_train", type=str, default="test_known", choices=['train', 'val', 'test_known', 'test_unknown'])
     parser.add_argument('--batch_size', type=int, default=1, help='batch_size')
     parser.add_argument('--num_workers', type=int, default=4, help='num of workers to use')
-    parser.add_argument("--downsampling_ratio_known", type=int, default=200)
-    parser.add_argument("--downsampling_ratio_unknown", type=int, default=200)
+    parser.add_argument("--downsampling_ratio_known", type=int, default=500)
+    parser.add_argument("--downsampling_ratio_unknown", type=int, default=500)
     parser.add_argument("--ensemble_features", type=bool, default=False)
 
     parser.add_argument("--K", type=int, default=3)
