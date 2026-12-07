@@ -66,8 +66,8 @@ def parse_option():
     parser.add_argument("--if_train", type=str, default="test_known", choices=['train', 'val', 'test_known', 'test_unknown'])
     parser.add_argument('--batch_size', type=int, default=1, help='batch_size')
     parser.add_argument('--num_workers', type=int, default=4, help='num of workers to use')
-    parser.add_argument("--downsampling_ratio_known", type=int, default=10)
-    parser.add_argument("--downsampling_ratio_unknown", type=int, default=10)
+    parser.add_argument("--downsampling_ratio_known", type=int, default=200)
+    parser.add_argument("--downsampling_ratio_unknown", type=int, default=200)
     parser.add_argument("--ensemble_features", type=bool, default=False)
 
     parser.add_argument("--K", type=int, default=3)
@@ -155,7 +155,7 @@ def KNN_logits(testing_features, sorted_exemplar_features):
     #testing_features = testing_features / np.linalg.norm(testing_features, axis=1)[:, np.newaxis]  ####
 
     for idx, testing_feature in enumerate(testing_features):
-        #print(idx)
+        print(idx)
         similarity_logits = []
         for training_features_c in sorted_exemplar_features:
             
