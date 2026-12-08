@@ -97,7 +97,7 @@ def get_test_datasets(opt, classes=[]):
         test_transform = None
     test_dataset = data_fun(root=data_root, train=train, transform=test_transform, target_transform=None,
                             split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
-                            seperate_conditions=opt.seperate_conditions, condition_name=opt.condition_name,
+                            seperate_conditions=opt.seperate_conditions,
                             signal_name=opt.data_channel, label_dict=label_dict)
     print("dataset size", len(test_dataset))
 
@@ -116,7 +116,7 @@ def get_outlier_datasets(opt, classes=[]):
     train = False
     outlier_dataset = data_fun(root=data_root, train=train, transform=test_transform, target_transform=None,
                                split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
-                               seperate_conditions=opt.seperate_conditions, condition_name=opt.condition_name,
+                               seperate_conditions=opt.seperate_conditions,
                                signal_name=opt.data_channel, label_dict=label_dict)
     print("dataset size", len(outlier_dataset))
     return outlier_dataset
@@ -134,7 +134,7 @@ def get_gradcam_datasets(opt, classes=[]):
     
     cam_dataset = data_fun(root=data_root, train=train, transform=transform, target_transform=None,
                             split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
-                            seperate_conditions=opt.seperate_conditions, condition_name=opt.condition_name,
+                            seperate_conditions=opt.seperate_conditions,
                             signal_name=opt.data_channel, label_dict=label_dict)
     indices = torch.randperm(len(cam_dataset))[:4800] 
     cam_dataset = Subset(cam_dataset, indices.tolist())

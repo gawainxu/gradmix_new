@@ -67,8 +67,7 @@ def parse_option():
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=bool, default=False)
-    parser.add_argument("--condition_name", type=str, default="")
+    parser.add_argument("--seperate_conditions", type=str, default="all")
     parser.add_argument("--data_channel", type=str, default="vibration")
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--crop_length", type=int, default=4096)
@@ -145,7 +144,8 @@ def parse_option():
         opt.model_name += "_SimCLR_CE_" + str(opt.method_lam) + "_"
 
     opt.model_name += ('trail_{}'.format(opt.trail) + "_" + str(opt.feat_dim) + "_"
-                       + str(opt.batch_size) + "_" + str(opt.win_len) + "_" + opt.view_mode)
+                       + str(opt.batch_size) + "_" + str(opt.win_len) + "_" + opt.view_mode
+                       + "_" + opt.seperate_conditions)
 
     if opt.old_augmented:
         opt.model_name += "_old_augmented"
