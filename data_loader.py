@@ -71,8 +71,8 @@ class paderborn_machine(data.Dataset):
                     self.output_labels.extend([condition_label] * len(condition_data))
             else:
                 # extract the required data into class_data and class_label (1D list)
-                class_data = class_data[self.condition_name][self.signal_name]
-                class_label = class_label[self.condition_name]["label"]
+                class_data = class_data[seperate_conditions][self.signal_name]
+                class_label = class_label[seperate_conditions]["label"]
                 self.output_seqs.extend(class_data)
                 self.output_labels.extend([class_label] * len(class_data))
 
