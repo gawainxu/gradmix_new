@@ -82,7 +82,7 @@ class paderborn_machine(data.Dataset):
             files_path = os.path.join(self.root, d)
             files_list = os.listdir(files_path)
             for fn in files_list:
-                print(d, fn)
+                #print(d, fn)
                 if ".mat" not in fn:
                     continue
                 file_path = os.path.join(files_path, fn)
