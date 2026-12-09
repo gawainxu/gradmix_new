@@ -65,7 +65,7 @@ def parse_option():
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=bool, default=False)
+    parser.add_argument("--seperate_conditions", type=str, default="all")
     parser.add_argument("--condition_name", type=str, default="")
     parser.add_argument("--data_channel", type=str, default="vibration")
     parser.add_argument("--trail", type=int, default=0)
