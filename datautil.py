@@ -760,7 +760,7 @@ if __name__ == "__main__":
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=bool, default=False)
+    parser.add_argument("--seperate_conditions", type=str, default="all")
     parser.add_argument("--condition_name", type=str, default="")
     parser.add_argument("--data_channel", type=str, default="current1")
     parser.add_argument("--crop_length", type=int, default=4096)
