@@ -34,7 +34,7 @@ def parse_option():
 
     parser.add_argument('--model', type=str, default="basic_cnn")
     parser.add_argument("--model_path", type=str,
-                        default="/save/SupCon/paderborn_models/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_vibration_old_augmented/last.pth")
+                        default="/save/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented/last.pth")
     parser.add_argument("--linear_model_path", type=str, default=None)
     parser.add_argument("--action", type=str, default="feature_reading",
                         choices=["training_supcon", "trainging_linear", "testing_known", "testing_unknown", "feature_reading"])
@@ -61,11 +61,11 @@ def parse_option():
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=str, default="all")
+    parser.add_argument("--seperate_conditions", type=str, default="N09_M07_F10")
     parser.add_argument("--data_channel", type=str, default="vibration")
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--crop_length", type=int, default=4096)
-    parser.add_argument("--view_mode", type=str, default="scale_noise")
+    parser.add_argument("--view_mode", type=str, default="none")
 
     opt = parser.parse_args()
 
@@ -101,7 +101,7 @@ def load_model(opt):
         model = basic_CNN_dilation(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                                    num_classes=opt.n_cls, dilations=(1, 8))
 
-    ckpt = torch.load(opt.model_path, map_location='cpu')
+    ckpt = torch.load(opt.model_path, map_location='cpu', weights_only=False)
     state_dict = ckpt['model']
 
     new_state_dict = {}
@@ -117,7 +117,7 @@ def load_model(opt):
     if opt.linear_model_path is not None:
 
         linear_model = LinearClassifier(name=opt.model, num_classes=opt.n_cls)
-        ckpt = torch.load(opt.linear_model_path, map_location='cpu')
+        ckpt = torch.load(opt.linear_model_path, map_location='cpu', weights_only=False)
         state_dict = ckpt['model']
         linear_model = linear_model.cpu()
         linear_model.load_state_dict(state_dict)

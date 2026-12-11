@@ -42,7 +42,8 @@ def featureMerge(featureList, save_path_all):
         featureMaps = featureMaps + features
         labels = labels + labels_part
 
-    featureMaps = np.array(featureMaps, dtype=object)
+    featureMaps = np.stack(featureMaps)
+    featureMaps = np.array(featureMaps, dtype=np.float64)
     #print("featureMaps_backbone", featureMaps_backbone.shape)
     featureMaps = np.squeeze(featureMaps)
     featureMaps_linear = np.squeeze(np.array(featureMaps_linear))
