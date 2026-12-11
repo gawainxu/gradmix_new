@@ -37,21 +37,21 @@ def parse_option():
     parser.add_argument('--datasets', type=str, default='paderborn')
     parser.add_argument('--data_folder', type=str, default=None, help='path to custom dataset')
     parser.add_argument('--model', type=str, default="resnet18",  choices=["resnet18", "resnet34", "preactresnet18", "preactresnet34", "simCNN"])
-    parser.add_argument("--model_path", type=str, default="/save/SupCon/cifar10_models/cifar10_resnet18_original_data__vanilia__SimCLR_0.01_trail_0/ckpt_epoch_400.pth")
+    parser.add_argument("--model_path", type=str, default="")
     parser.add_argument("--model_path1", type=str, default=None)
     parser.add_argument("--model_path2", type=str, default=None)
     parser.add_argument("--end", type=bool, default=False, help="if it is end to end training")
     parser.add_argument("--ensembles", type=int, default=1)
-    parser.add_argument("--linear_model_path", type=str, default="/save/SupCon/cifar10_models/cifar10_resnet18_original_data__vanilia__SimCLR_0.01_trail_0/last_linear.pth")
+    parser.add_argument("--linear_model_path", type=str, default="")
     parser.add_argument("--num_classes", type=int, default=16)
     parser.add_argument("--feat_dim", type=int, default=128)
 
     parser.add_argument("--exemplar_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_dilated_vanilia__SupCon_trail_0_128_256_18256_scale_old_augmented_train")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_train")
     parser.add_argument("--testing_known_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_dilated_vanilia__SupCon_trail_0_128_256_18256_scale_old_augmented_test_known")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_known")
     parser.add_argument("--testing_unknown_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_dilated_vanilia__SupCon_trail_0_128_256_18256_scale_old_augmented_test_unknown")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown")
 
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--split_train_val", type=bool, default=True)
@@ -66,8 +66,8 @@ def parse_option():
     parser.add_argument("--if_train", type=str, default="test_known", choices=['train', 'val', 'test_known', 'test_unknown'])
     parser.add_argument('--batch_size', type=int, default=1, help='batch_size')
     parser.add_argument('--num_workers', type=int, default=4, help='num of workers to use')
-    parser.add_argument("--downsampling_ratio_known", type=int, default=500)
-    parser.add_argument("--downsampling_ratio_unknown", type=int, default=500)
+    parser.add_argument("--downsampling_ratio_known", type=int, default=4000)
+    parser.add_argument("--downsampling_ratio_unknown", type=int, default=1000)
     parser.add_argument("--ensemble_features", type=bool, default=False)
 
     parser.add_argument("--K", type=int, default=3)
@@ -290,7 +290,7 @@ def feature_classifier(opt):
         labels_testing_unknown = np.squeeze(np.array(labels_testing_unknown))
 
  
-    labels_testing_unknown = down_sampling(features_testing_unknown_head, labels_testing_unknown, opt.downsampling_ratio_unknown)
+    features_testing_unknown_head, labels_testing_unknown = down_sampling(features_testing_unknown_head, labels_testing_unknown, opt.downsampling_ratio_unknown)
     prediction_logits_unknown, predictions_unknown, _ = KNN_classifier(features_testing_unknown_head, labels_testing_unknown, sorted_features_examplar_head)        
     prediction_logits_unknown_dis_in, prediction_logits_unknown_dis_out, predictions_unknown_dis, acc_unknown_dis = distance_classifier(features_testing_unknown_head, labels_testing_unknown, sorted_features_examplar_head)
     
