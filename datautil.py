@@ -464,8 +464,9 @@ def rand_bbox(img_h, img_w, lam, activation=None):
 
 def rand_line(ts_l, lam, activation=None):
     lam = lam.cpu().numpy()
-    ratio = np.sqrt(1 - lam)
-    cut_l = int(ts_l * ratio)
+    #ratio = np.sqrt(1 - lam)
+    #cut_l = int(ts_l * ratio)
+    cut_l = int(ts_l * lam)
 
     if activation == None:
         cy = np.random.randint(0 + cut_l // 2, ts_l - cut_l // 2)
@@ -524,7 +525,8 @@ def salient_cutmix(batch_data1, batch_data2, model, opt):
     else:
         indices = torch.randperm(bsz)
     lam = np.random.beta(opt.alpha_vanilla, opt.beta_vanilla)
-    lam = lam * (0.9 - 0.5) + 0.5
+    #lam = lam * (0.9 - 0.5) + 0.5
+    lam = 0.1 + 0.2 * lam
     #while lam > 0.9 or lam < 0.1:
     #    lam = np.random.beta(opt.alpha_vanilla, opt.beta_vanilla)
     if torch.cuda.is_available() and opt.use_cuda is True:
