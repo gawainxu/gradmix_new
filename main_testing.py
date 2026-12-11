@@ -47,11 +47,11 @@ def parse_option():
     parser.add_argument("--feat_dim", type=int, default=128)
 
     parser.add_argument("--exemplar_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_train")
+                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_train")
     parser.add_argument("--testing_known_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_known")
+                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_known")
     parser.add_argument("--testing_unknown_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown")
+                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown")
 
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--split_train_val", type=bool, default=True)
@@ -70,7 +70,7 @@ def parse_option():
     parser.add_argument("--downsampling_ratio_unknown", type=int, default=1000)
     parser.add_argument("--ensemble_features", type=bool, default=False)
 
-    parser.add_argument("--K", type=int, default=3)
+    parser.add_argument("--K", type=int, default=300)
     parser.add_argument("--LoF_K", type=int, default=5)
     parser.add_argument("--LoF_contamination", type=float, default=0.01)
 

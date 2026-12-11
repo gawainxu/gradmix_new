@@ -57,7 +57,7 @@ def label_to_dict(labels, outliers=False):
         if outliers is False:
             label_dict[str(l)] = i
         else:
-            label_dict[str(l)] = 1000
+            label_dict[str(l)] = 1000 + i
 
     return label_dict
 
