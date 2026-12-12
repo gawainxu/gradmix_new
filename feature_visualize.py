@@ -26,16 +26,16 @@ import torch
 def parse_option():
     parser = argparse.ArgumentParser('argument for visulization')
     parser.add_argument("--inlier_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_train")
+                        default="/features/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_train")
     parser.add_argument("--outlier_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown")
+                        default="/features/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_unknown")
     parser.add_argument("--inlier_features_path1", type=str, default=None)
     parser.add_argument("--outlier_features_path1", type=str, default=None)
     parser.add_argument("--inlier_features_path2", type=str, default=None)
     parser.add_argument("--outlier_features_path2", type=str, default=None)
     parser.add_argument("--num_classes", type=int, default=16)
     parser.add_argument("--save_path", type=str,
-                        default="/plots/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown_tsne.pdf")
+                        default="/plots/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_unknown_tsne.pdf")
     parser.add_argument("--reduced_len", type=int, default=30)
     parser.add_argument("--ensemble_features", type=bool, default=False)
     parser.add_argument("--downsample_ratio", type=int, default=50)
@@ -67,10 +67,10 @@ def sortFeatures(mixedFeatures, labels, num_classes):
     for i in range(num_classes):
         sortedFeatures.append([])
 
-    print("mixedFeatures", np.array(mixedFeatures).shape)
+    #print("mixedFeatures", np.array(mixedFeatures).shape)
 
     for i, l in enumerate(labels):
-        print(i, "label", l)
+        #print(i, "label", l)
         l = l.item()
         feature = mixedFeatures[i]
         feature = feature.reshape([-1])
@@ -170,19 +170,19 @@ if __name__ == "__main__":
         new_features_inlier = np.empty((0, fea_dim))
         new_labels_inlier = np.empty(0)
         for i, c_features in enumerate(sorted_features):
-            print(i)
+            #print(i)
             c_features = np.array(c_features)
-            print("c_features", c_features.shape)
+            #print("c_features", c_features.shape)
             downsampled_data = downsample_data(c_features, downsample_ratio=opt.downsample_ratio)
-            print("downsampled_data")
+            #print("downsampled_data")
             dawnsampled_label = np.array([int(i)] * len(downsampled_data))
             new_features_inlier = np.concatenate((new_features_inlier, downsampled_data), axis=0)
             new_labels_inlier = np.concatenate((new_labels_inlier, dawnsampled_label), axis=0)
 
         features_inliers_head = np.squeeze(np.array(new_features_inlier))
         labels_inliers = np.squeeze(np.array(new_labels_inlier))
-        print("features_inliers_head", features_inliers_head.shape)
-        print("labels_inliers", labels_inliers.shape)
+        #print("features_inliers_head", features_inliers_head.shape)
+        #print("labels_inliers", labels_inliers.shape)
 
     if opt.outlier_features_path is not None:
         with open(opt.outlier_features_path, "rb") as f:
@@ -214,12 +214,12 @@ if __name__ == "__main__":
         labels_test = labels_inliers
 
 
-    print(type(features_test), features_test.shape)
+    #print(type(features_test), features_test.shape)
     features_SNE = np.empty([0, 2])
     features = pca(np.squeeze(np.array(features_test)), 50)
     features = tSNE(features, 2)
     features_SNE = np.concatenate((features_SNE, features), 0)
-    print("features_SNE", features_SNE.shape)
+    #print("features_SNE", features_SNE.shape)
 
     # i = np.where(labels_test==1000)[0]
     # features_SNE = features_SNE[i]
@@ -242,11 +242,20 @@ if __name__ == "__main__":
     if opt.outlier_features_path is None:
         color_palette = sns.color_palette("hls", opt.num_classes)
     else:
-        color_palette = sns.color_palette("hls", opt.num_classes) + ["k"]
+        color_palette = sns.color_palette("hls", opt.num_classes) + sns.color_palette("Greys", n_colors=opt.num_classes+1)[1:]
 
     scatter_plot = sns.scatterplot(ax=ax, x="feature_1", y="feature_2", hue="label",
                                    palette=color_palette, data=fp,
                                    legend="brief", alpha=0.5)
+    ax.legend(title="label",
+              loc="upper center",
+              bbox_to_anchor=(0.5, -0.10),
+              ncol=8,
+              frameon=True,
+              columnspacing=1.0,
+              handletextpad=0.3,)
+    plt.tight_layout()
+    
     fig.savefig(opt.save_path)
 
     """

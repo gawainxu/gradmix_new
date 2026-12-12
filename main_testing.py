@@ -47,11 +47,11 @@ def parse_option():
     parser.add_argument("--feat_dim", type=int, default=128)
 
     parser.add_argument("--exemplar_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_train")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_train")
     parser.add_argument("--testing_known_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_known")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_known")
     parser.add_argument("--testing_unknown_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SupCon_trail_0_128_256_4096_none_N09_M07_F10_old_augmented_test_unknown")
+                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_unknown")
 
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--split_train_val", type=bool, default=True)
@@ -114,38 +114,6 @@ def set_loader(opt):
     return test_loader, outlier_loader
 
 
-def testing_nn_classifier(models, classifier, dataloader):
-
-    for model in models:
-        model.eval()
-    classifier.eval()
-
-    top1 = AverageMeter()
-    scores_max = []
-    preds = []
-    labels = []
-
-    for idx, (images, label) in enumerate(dataloader):
-
-        #print(idx)
-        #images = images.cuda(non_blocking=True)
-        #labels = labels.cuda(non_blocking=True)
-        bsz = label.shape[0]
-
-        features = torch.empty((bsz, 0), dtype=torch.float32)
-        for model in models:
-            feature = model.encoder(images)
-            features = torch.cat((features, feature), dim=1)
-        output = classifier(features)
-
-        acc, pred, score_max = accuracy(output, label)
-        top1.update(acc, bsz)
-        scores_max.append(score_max.numpy())
-        preds.append(pred)
-        labels.append(label)
-
-    return top1.avg, scores_max, preds, labels
-
 
 def KNN_logits(testing_features, sorted_exemplar_features):
 
@@ -183,6 +151,31 @@ def KNN_logits(testing_features, sorted_exemplar_features):
     testing_similarity_logits = np.divide(testing_similarity_logits.T, np.sum(testing_similarity_logits, axis=1)).T                         # normalization, maybe not necessary???
 
     return testing_similarity_logits
+
+
+
+def KNN_logits_euclidean(testing_features, sorted_exemplar_features):
+
+    testing_similarity_logits = []
+
+    for idx, testing_feature in enumerate(testing_features):
+        #print(idx)
+        similarity_logits = []
+        for training_features_c in sorted_exemplar_features:
+            
+            training_features_c = np.stack(training_features_c)
+            training_features_c = np.array(training_features_c, dtype=np.float64)
+            diff = np.linalg.norm(training_features_c - testing_feature, axis=1)
+            diff = np.sort(diff)[:opt.K]
+            similarity_logits.append(np.sum(diff))
+
+        testing_similarity_logits.append(similarity_logits)
+    
+    testing_similarity_logits = np.array(testing_similarity_logits)
+    #testing_similarity_logits = np.divide(testing_similarity_logits.T, np.sum(testing_similarity_logits, axis=1)).T                         # normalization, maybe not necessary???
+
+    return testing_similarity_logits
+
 
 
 
@@ -244,14 +237,14 @@ def distances(stats, test_features, mode="others"):
 def KNN_classifier(testing_features, testing_labels, sorted_training_features):
 
     print("Begin KNN Classifier!")
-    testing_similarity_logits = KNN_logits(testing_features, sorted_training_features)
-    prediction_logits, predictions = np.amax(testing_similarity_logits, axis=1), np.argmax(testing_similarity_logits, axis=1)
-    #prediction_logits, predictions = -np.amin(testing_similarity_logits, axis=1), np.argmin(testing_similarity_logits, axis=1)       # minus here, larger score for inliers
+    testing_similarity_logits = KNN_logits_euclidean(testing_features, sorted_training_features)
+    prediction_logits_in, predictions = -np.amin(testing_similarity_logits, axis=1), np.argmin(testing_similarity_logits, axis=1)
+    #prediction_logits, predictions = -np.amax(testing_similarity_logits, axis=1), np.argmax(testing_similarity_logits, axis=1)       # minus here, larger score for inliers
 
     acc = accuracy_plain(predictions, testing_labels)
     print("KNN Accuracy is: ", acc)
 
-    return prediction_logits, predictions, acc
+    return prediction_logits_in, predictions, acc
 
 
 def distance_classifier(testing_features, testing_labels, sorted_training_features):
