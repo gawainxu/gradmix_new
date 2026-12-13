@@ -525,8 +525,8 @@ def salient_cutmix(batch_data1, batch_data2, model, opt):
     else:
         indices = torch.randperm(bsz)
     lam = np.random.beta(opt.alpha_vanilla, opt.beta_vanilla)
-    #lam = lam * (0.9 - 0.5) + 0.5
-    lam = 0.1 + 0.2 * lam
+    lam = lam * (0.9 - 0.5) + 0.5
+    #lam = 0.1 + 0.2 * lam
     #while lam > 0.9 or lam < 0.1:
     #    lam = np.random.beta(opt.alpha_vanilla, opt.beta_vanilla)
     if torch.cuda.is_available() and opt.use_cuda is True:

@@ -98,6 +98,7 @@ def parse_option():
     parser.add_argument("--supcon_aug", type=int, default=0)
     parser.add_argument("--ssl_aug_abl", type=int, default=0)
     parser.add_argument("--frozen_layers", type=int, default=-1)
+    parser.add_argument("--ratio_mean", type=float, default=0.5)
     
     # moco parameters
     parser.add_argument("--K", type=int, default=4096, help="buffer size in moco")
@@ -145,7 +146,7 @@ def parse_option():
 
     opt.model_name += ('trail_{}'.format(opt.trail) + "_" + str(opt.feat_dim) + "_"
                        + str(opt.batch_size) + "_" + str(opt.win_len) + "_" + opt.view_mode
-                       + "_" + opt.seperate_conditions)
+                       + "_" + opt.seperate_conditions + "_" + str(opt.ratio_mean))
 
     if opt.old_augmented:
         opt.model_name += "_old_augmented"

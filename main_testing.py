@@ -47,11 +47,11 @@ def parse_option():
     parser.add_argument("--feat_dim", type=int, default=128)
 
     parser.add_argument("--exemplar_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_train")
+                        default="/features/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F10_old_augmented_train")
     parser.add_argument("--testing_known_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_known")
+                        default="/features/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F10_old_augmented_test_known")
     parser.add_argument("--testing_unknown_features_path", type=str,
-                        default="/features/paderborn_basic_cnn_vanilia__SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F04_old_augmented_test_unknown")
+                        default="/features/paderborn_basic_cnn_mixup_positive_alpha_40.0_beta_1.0_layersaliencymix_0_SimCLR_1.0_1.0_0.05_trail_0_128_256_4096_none_N15_M07_F10_old_augmented_test_unknown")
 
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--split_train_val", type=bool, default=True)
@@ -159,7 +159,7 @@ def KNN_logits_euclidean(testing_features, sorted_exemplar_features):
     testing_similarity_logits = []
 
     for idx, testing_feature in enumerate(testing_features):
-        #print(idx)
+        print(idx)
         similarity_logits = []
         for training_features_c in sorted_exemplar_features:
             
