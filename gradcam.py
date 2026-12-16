@@ -193,6 +193,7 @@ if __name__ == "__main__":
                                               num_workers=1, pin_memory=True, sampler=None,
                                               drop_last=True, persistent_workers=True)
 
+    overlap_fractions = []
     for idx, (wins, labels) in enumerate(data_loader):
         print(idx)
         if idx % opt.abstand == 0:
@@ -238,14 +239,16 @@ if __name__ == "__main__":
             cammaps_supcon = cammaps_supcon.cpu()
         
         
-        overlap_fractions = []
+        
         overlap_fraction = attribution_statics(cammaps_simclr, cammaps_supcon)
         #print("overlap fraction between SSL and SupCon", overlap_fraction)
-        overlap_fractions.append(overlap_fraction)
-        print("Overall mean overlap_fraction is", sum(overlap_fractions)/len(overlap_fractions))
         wins = torch.cat([torch.squeeze(wins1),torch.squeeze(wins2)], dim=0)
         wins = wins.cpu()
         visualize_featuremap(cammaps_simclr, cammaps_supcon, wins, idx, opt)
+        
+    overlap_fractions.append(overlap_fraction)
+    print("Overall mean overlap_fraction is", sum(overlap_fractions)/len(overlap_fractions))
+        
             
 
 
