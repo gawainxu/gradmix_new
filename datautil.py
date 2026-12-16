@@ -476,11 +476,11 @@ def rand_line(ts_l, lam, activation=None):
         activation = activation.numpy()
         act_l = activation.shape[0]
         down_ratio = int(ts_l / act_l)
-        maximum_indices = np.unravel_index(np.argmax(activation, axis=None), activation.shape)
+        maximum_indices = np.argmax(activation)
         cy = maximum_indices[0] * down_ratio
 
         yl = np.clip(cy - cut_l // 2, 0, ts_l).item()
-        yh = np.clip(cy + cut_l // 2, 0, ts_l).item()
+        yh = np.clip(yl + cut_l, 0, ts_l).item()  #np.clip(cy + cut_l // 2, 0, ts_l).item()
 
     return yl, yh, (yh-yl)
     
@@ -492,6 +492,7 @@ def downsample_data(ori_data, downsample_ratio):
     downsampled_data = km.cluster_centers_
 
     return downsampled_data
+
 
 def salient_maps(batch_data1, batch_data2, model, opt):
 
@@ -552,6 +553,7 @@ def salient_cutmix(batch_data1, batch_data2, model, opt):
         #x22 = batch_data1[indices[i]]
         activation1 = activations[i]
         #activation2 = activations[i + bsz]           # TODO temperol commented
+        # TODO check here the replacing method !!!!!!!
         hl, hh, cut_l = rand_line(ts_l=l, lam=lam, activation=activation1)
         x11_new = torch.empty_like(x11).copy_(x11)
         x21_new = torch.empty_like(x21).copy_(x21)

@@ -105,7 +105,7 @@ def parse_option():
     parser.add_argument("--momentum_moco", type=float, default=0.999)
 
     # mixup parameters
-    parser.add_argument("--mixup_positive", type=bool, default=False)
+    parser.add_argument("--mixup_positive", type=bool, default=True)
     parser.add_argument("--positive_method", type=str, default="layersaliencymix",
                         choices=["max_similarity", "min_similarity", "random", "prob_similarity", "reverse",
                                  "saliencymix", "layersaliencymix", "cutmix", "cv2saliency"])
