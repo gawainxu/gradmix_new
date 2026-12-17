@@ -477,7 +477,7 @@ def rand_line(ts_l, lam, activation=None):
         act_l = activation.shape[0]
         down_ratio = int(ts_l / act_l)
         maximum_indices = np.argmax(activation)
-        cy = maximum_indices[0] * down_ratio
+        cy = maximum_indices
 
         yl = np.clip(cy - cut_l // 2, 0, ts_l).item()
         yh = np.clip(yl + cut_l, 0, ts_l).item()  #np.clip(cy + cut_l // 2, 0, ts_l).item()
