@@ -110,7 +110,7 @@ def parse_option():
 
     opt.model_name = opt.datasets + "_" + opt.model + '_trail_{}'.format(opt.trail) + "_" + str(
             opt.feat_dim) + "_" + str(opt.out_dim) + "_" + str(opt.temp1) + "_" + str(opt.temp2) + "_" + str(
-            opt.temp3) + "_" + str(opt.batch_size) + "_" + opt.data_channel
+            opt.temp3) + "_" + str(opt.batch_size) + "_" + opt.data_channel + "_" + opt.seperate_conditions
 
     # warm-up for large-batch training,
     if opt.batch_size > 256:
