@@ -653,6 +653,9 @@ class parallel_gradients(torch.nn.Module):
         elif self.opt.model == "basic_cnn":
             self.encoder_layers = [self.encoder.features[0], self.encoder.features[2]]
             self.encoder_layer_names = ["features.0", "features.2"]
+        elif self.opt.model == "basic_cnn_3layer":
+            self.encoder_layers = [self.encoder.features[0], self.encoder.features[2]]
+            self.encoder_layer_names = ["features.0", "features.2"]
         elif self.opt.model == "vgg16" or self.opt.model == "vgg11" or self.opt.model == "vgg_s_bn":
             self.encoder_layers = [self.model.vgg_base.features]
             self.encoder_layer_names = ["vgg_base.features"]
