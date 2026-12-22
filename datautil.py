@@ -9,19 +9,23 @@ Created on Mon Oct 25 21:42:16 2021
 osr_splits_inliers = {
     # Training classes
     'paderborn': [list(range(16)),
-                 list(range(16, 32))]}
+                 list(range(16, 32))],
+    
+    'phm': [list(range(7)),
+                 list(range(7, 14))]}
 
 
 osr_splits_outliers = {
-    # testing classes
-    "paderborn": [list(range(16, 32)),
-                 list(range(16))]
-}
-
+    # Training classes
+    'paderborn': [list(range(16,32)),
+                 list(range(16))],
+    
+    'phm': [list(range(7,14)),
+                 list(range(7))]}
 
 
 import random
-from data_loader import paderborn_machine, BearingContrastiveViews
+from data_loader import paderborn_machine, PHM_machine, BearingContrastiveViews
 from torch.utils.data import Subset
 import torch
 import torch.nn.functional as F
@@ -34,18 +38,16 @@ from sklearn.cluster import KMeans
 from scipy.spatial.distance import mahalanobis
 
 
-num_inlier_classes_mapping = {"paderborn": 16}
+num_inlier_classes_mapping = {"paderborn": 16, "phm": 7}
 
-data_function_mapping = {"paderborn": paderborn_machine, }
-
-data_function_mapping_testing = {"paderborn": paderborn_machine, }
-
-data_function_mapping_outliers = {"paderborn": paderborn_machine, }
+data_function_mapping = {"paderborn": paderborn_machine, "phm": PHM_machine}
+data_function_mapping_testing = {"paderborn": paderborn_machine, "phm": PHM_machine}
+data_function_mapping_outliers = {"paderborn": paderborn_machine, "phm": PHM_machine}
 
 
 
-mean_mapping = {"paderborn":  (0.1307,),}
-std_mapping = {"paderborn":  (0.1307,),}
+mean_mapping = {"paderborn":  (0.1307,), "phm":  (0.1307,)}
+std_mapping = {"paderborn":  (0.1307,), "phm":  (0.1307,)}
 
 
 def label_to_dict(labels, outliers=False):
@@ -79,7 +81,7 @@ def get_train_datasets(opt, classes=[]):
     train_dataset = data_fun(root=data_root, train=train, transform=train_transform, target_transform=None,
                              split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
                              seperate_conditions=opt.seperate_conditions,
-                             signal_name=opt.data_channel, label_dict=label_dict)
+                             signal_name=opt.data_channel, labels_dict=label_dict)
     print("dataset size", len(train_dataset))
     return train_dataset
 
@@ -98,7 +100,7 @@ def get_test_datasets(opt, classes=[]):
     test_dataset = data_fun(root=data_root, train=train, transform=test_transform, target_transform=None,
                             split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
                             seperate_conditions=opt.seperate_conditions,
-                            signal_name=opt.data_channel, label_dict=label_dict)
+                            signal_name=opt.data_channel, labels_dict=label_dict)
     print("dataset size", len(test_dataset))
 
     return test_dataset
@@ -117,7 +119,7 @@ def get_outlier_datasets(opt, classes=[]):
     outlier_dataset = data_fun(root=data_root, train=train, transform=test_transform, target_transform=None,
                                split_mode=opt.split_mode, win_len=opt.win_len, step=opt.split_step, classes=classes,
                                seperate_conditions=opt.seperate_conditions,
-                               signal_name=opt.data_channel, label_dict=label_dict)
+                               signal_name=opt.data_channel, labels_dict=label_dict)
     print("dataset size", len(outlier_dataset))
     return outlier_dataset
 
@@ -654,7 +656,7 @@ class parallel_gradients(torch.nn.Module):
             self.encoder_layers = [self.encoder.features[0], self.encoder.features[2]]
             self.encoder_layer_names = ["features.0", "features.2"]
         elif self.opt.model == "basic_cnn_3layer":
-            self.encoder_layers = [self.encoder.features[0], self.encoder.features[2]]
+            self.encoder_layers = [self.encoder.features[0], self.encoder.features[2], self.encoder.features[4]]
             self.encoder_layer_names = ["features.0", "features.2"]
         elif self.opt.model == "vgg16" or self.opt.model == "vgg11" or self.opt.model == "vgg_s_bn":
             self.encoder_layers = [self.model.vgg_base.features]
@@ -758,7 +760,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser('argument for training')
     parser.add_argument('--trail', type=int, default=0)
-    parser.add_argument('--datasets', type=str, default='paderborn',
+    parser.add_argument('--datasets', type=str, default='phm',
                         help='dataset')
     parser.add_argument("--action", type=str, default="training_supcon",
                         choices=["training_supcon", "trainging_linear", "testing_known", "testing_unknown",
@@ -767,9 +769,9 @@ if __name__ == "__main__":
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=str, default="all")
+    parser.add_argument("--seperate_conditions", type=str, default="30Hz_High")
     parser.add_argument("--condition_name", type=str, default="")
-    parser.add_argument("--data_channel", type=str, default="current1")
+    parser.add_argument("--data_channel", type=str, default="in_vibration")
     parser.add_argument("--crop_length", type=int, default=4096)
     parser.add_argument("--view_mode", type=str, default="scale_noise")
     opt = parser.parse_args()
