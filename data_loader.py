@@ -259,10 +259,12 @@ class PHM_machine(data.Dataset):
         for seq in list_of_seqs:
             #seq = np.squeeze(seq)
             len_seq = seq.shape[-1]
+            if seq.ndim == 1:
+                seq = np.expand_dims(seq, axis=0)
             for i in range(0, len_seq, self.step):
                 if i + self.win_len > len_seq:
                     break
-                new_list_of_seqs.append(seq[i:i+self.win_len])
+                new_list_of_seqs.append(seq[:, i:i+self.win_len])
 
         return new_list_of_seqs
     
