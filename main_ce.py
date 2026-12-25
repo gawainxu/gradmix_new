@@ -19,7 +19,7 @@ import torch.backends.cudnn as cudnn
 from util import AverageMeter
 from util import adjust_learning_rate, accuracy
 from util import set_optimizer, save_model
-from datautil import num_inlier_classes_mapping
+from datautil import osr_splits_inliers
 from networks.ts_models import basic_CNN
 from datautil import get_train_datasets, get_test_datasets
 
@@ -109,7 +109,7 @@ def parse_option():
     if not os.path.isdir(opt.save_folder):
         os.makedirs(opt.save_folder)
     
-    opt.num_classes = num_inlier_classes_mapping[opt.datasets]
+    opt.num_classes = len(osr_splits_inliers[opt.datasets][opt.trail])
 
     return opt
 
