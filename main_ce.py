@@ -36,7 +36,7 @@ except ImportError:
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
 
-    parser.add_argument('--print_freq', type=int, default=100,
+    parser.add_argument('--print_freq', type=int, default=10,
                         help='print frequency')
     parser.add_argument('--save_freq', type=int, default=20,
                         help='save frequency')
@@ -48,7 +48,7 @@ def parse_option():
                         help='number of training epochs')
 
     # optimization
-    parser.add_argument('--learning_rate', type=float, default=1e-5,
+    parser.add_argument('--learning_rate', type=float, default=1e-1,
                         help='learning rate')
     parser.add_argument('--lr_decay_epochs', type=str, default='1000',
                         help='where to decay lr, can be a list')
@@ -65,14 +65,14 @@ def parse_option():
     # model dataset
     parser.add_argument('--model', type=str, default='basic_cnn')
     parser.add_argument("--last_model_path", type=str, default=None)
-    parser.add_argument('--datasets', type=str, default='paderborn')
+    parser.add_argument('--datasets', type=str, default='phm')
     parser.add_argument('--data_folder', type=str, default=None)
     parser.add_argument("--num_channels", type=int, default=1)
     parser.add_argument("--split_mode", type=str, default='window')
     parser.add_argument('--win_len', type=int, default=4096)
     parser.add_argument('--split_step', type=int, default=100)
-    parser.add_argument("--seperate_conditions", type=str, default="all")
-    parser.add_argument("--data_channel", type=str, default="vibration")
+    parser.add_argument("--seperate_conditions", type=str, default="30Hz_High")
+    parser.add_argument("--data_channel", type=str, default="in_vibration")
     parser.add_argument("--trail", type=int, default=0)
     parser.add_argument("--crop_length", type=int, default=4096)
     parser.add_argument("--view_mode", type=str, default="scale_noise")
