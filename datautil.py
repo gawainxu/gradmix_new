@@ -15,7 +15,7 @@ osr_splits_inliers = {
                  list(range(7, 14)),
             list(range(14)),
             list([0,2,4,6,8,10,12]),
-            list([0,2,4])]
+            list([0,7])]
     }
 
 
