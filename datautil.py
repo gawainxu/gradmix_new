@@ -11,7 +11,7 @@ osr_splits_inliers = {
     'paderborn': [list(range(16)),
                  list(range(16, 32))],
     
-    'phm': [list([0,8,12,7]),
+    'phm': [list([0,8,12,7,10]),
                  list(range(7, 14))]}
 
 
