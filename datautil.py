@@ -13,7 +13,7 @@ osr_splits_inliers = {
     
     'phm': [list([0,8,12,7,10,5,3]),
                  list(range(7, 14)),
-            list([0,1])]
+            list([0,8])]
     }
 
 
