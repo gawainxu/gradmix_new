@@ -255,7 +255,7 @@ def test(test_loader, model, criterion, opt):
         logits, _ = model(images, return_embedding=False)
         loss = criterion(logits, labels)
         losses.update(loss.item())
-        acc = accuracy(logits, labels, topk=(1, 5))
+        acc = accuracy(logits, labels, topk=(1, 2))
         acc1, acc5 = acc[0].item(), acc[1].item()
         top1.update(acc1, bsz)
         top5.update(acc5, bsz)
