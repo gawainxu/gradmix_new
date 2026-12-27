@@ -20,7 +20,7 @@ from util import AverageMeter
 from util import adjust_learning_rate, accuracy
 from util import set_optimizer, save_model
 from datautil import osr_splits_inliers
-from networks.ts_models import basic_CNN, basic_CNN_3layer
+from networks.ts_models import basic_CNN, basic_CNN_3layer, basic_CNN_4layer
 from datautil import get_train_datasets, get_test_datasets
 
 import matplotlib
@@ -137,6 +137,9 @@ def set_model(opt):
                           num_classes= opt.num_classes)
     elif opt.model == "basic_cnn_3layer":
         model = basic_CNN_3layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                 num_classes=opt.num_classes)
+    elif opt.model == "basic_cnn_4layer":
+        model = basic_CNN_4layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                                  num_classes=opt.num_classes)
     
     criterion = torch.nn.CrossEntropyLoss()
