@@ -16,7 +16,7 @@ from util import adjust_learning_rate
 from util import set_optimizer, save_model
 from datautil import vanilla_mixup, salient_cutmix, vanilla_cutmix
 from datautil import num_inlier_classes_mapping
-from networks.ts_models import basic_CNN, basic_CNN_dilation, basic_CNN_3layer
+from networks.ts_models import basic_CNN, basic_CNN_dilation, basic_CNN_3layer, basic_CNN_4layer
 
 from losses import SupConLoss
 from datautil import get_train_datasets, get_test_datasets
@@ -215,7 +215,10 @@ def set_model(opt):
     elif opt.model == "basic_cnn_3layer":
         model = basic_CNN_3layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                                  num_classes=opt.num_classes)
-        linear = None
+    elif opt.model == "basic_cnn_4layer":
+         model = basic_CNN_4layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                  num_classes=opt.num_classes)
+    linear = None
 
     if opt.method == "SimCLR_CE":
         criterion1 = torch.nn.CrossEntropyLoss()
