@@ -11,7 +11,7 @@ import torch.backends.cudnn as cudnn
 from util import AverageMeter
 from util import adjust_learning_rate, warmup_learning_rate, accuracy
 from util import set_optimizer, save_model
-from networks.ts_models import basic_CNN, basic_CNN_dilation, LinearClassifier, basic_CNN_3layer
+from networks.ts_models import basic_CNN, basic_CNN_dilation, LinearClassifier, basic_CNN_3layer, basic_CNN_4layer
 from networks.resnet_big import SupConResNet
 from datautil import osr_splits_inliers
 from datautil import get_test_datasets, get_train_datasets
@@ -133,6 +133,9 @@ def set_model(opt):
                           num_classes=opt.num_classes)
     elif opt.model == "basic_cnn_3layer":
         model = basic_CNN_3layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
+                                 num_classes=opt.num_classes)
+    elif opt.model == "basic_cnn_4layer":
+        model = basic_CNN_4layer(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
                                  num_classes=opt.num_classes)
     elif opt.model == "basic_cnn_dilated":
         model = basic_CNN_dilation(feature_dim=opt.feat_dim, in_channels=opt.num_channels,
@@ -291,7 +294,7 @@ def main():
         print('Train epoch {}, total time {:.2f}, accuracy1:{:.2f}, accuracy5:{:.2f}, loss:{:.2f}'.format(
             epoch, time2 - time1, avg1_train, avg5_train, loss))
         
-        loss_test, avg1_test, avg5_test = validate(train_loader, model, classifier, criterion, opt)
+        loss_test, avg1_test, avg5_test = validate(test_loader, model, classifier, criterion, opt)
         print("test acc1", avg1_test)
         if avg1_test > best_top1_test_acc:
             best_top1_test_acc = avg1_test
