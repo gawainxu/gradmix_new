@@ -15,7 +15,7 @@ from util import adjust_learning_rate, warmup_learning_rate
 from util import set_optimizer, save_model
 from datautil import get_train_datasets, get_test_datasets
 from networks.resnet_big import SupConResNet_MultiHead_remix
-from networks.resnet_multi import SupConResNet_MultiHead
+from networks.resnet_multi import SupConResNet_MultiHead, basic_CNN_4layer_multihead
 from networks.ts_models import basic_CNN_multihead
 from losses import SupConLoss
 
@@ -153,6 +153,8 @@ def set_model(opt):
 
     if opt.model == "basic_cnn_multi":
         model = basic_CNN_multihead(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
+    if opt.model == "basic_cnn_4layer_multi":
+        model = basic_CNN_4layer_multihead(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
     elif opt.model == "resnet_multi":
         if torch.cuda.device_count() > 1:
             model = SupConResNet_MultiHead_remix(output_dim=opt.out_dim, feat_dim=opt.feat_dim, in_channels=opt.num_channels)
