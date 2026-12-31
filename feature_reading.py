@@ -26,7 +26,8 @@ from datautil import get_train_datasets, get_test_datasets, get_outlier_datasets
 
 torch.multiprocessing.set_sharing_strategy('file_system')
 
-breaks = {"paderborn": {"train": 50000, "test_known": 10000, "test_unknown": 16000}}
+breaks = {"paderborn": {"train": 50000, "test_known": 10000, "test_unknown": 16000},
+          "phm": {"train": 50000, "test_known": 10000, "test_unknown": 16000}}
 
 def parse_option():
 
