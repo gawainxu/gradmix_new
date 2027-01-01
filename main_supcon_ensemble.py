@@ -120,6 +120,7 @@ def parse_option():
         opt.warmup_from = 0.01
         opt.warm_epochs = 10
         if opt.cosine:
+            opt.model_name = '{}_cosine'.format(opt.model_name)
             eta_min = opt.learning_rate * (opt.lr_decay_rate ** 3)
             opt.warmup_to = eta_min + (opt.learning_rate - eta_min) * (
                     1 + math.cos(math.pi * opt.warm_epochs / opt.epochs)) / 2
