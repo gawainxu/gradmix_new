@@ -83,7 +83,7 @@ def parse_option():
     parser.add_argument("--feat_dim", type=int, default=128)
 
     # other setting
-    parser.add_argument('--cosine', type=bool, default=False,
+    parser.add_argument('--cosine', action='store_true',
                         help='using cosine annealing')
     parser.add_argument('--syncBN', action='store_true',
                         help='using synchronized batch normalization')
