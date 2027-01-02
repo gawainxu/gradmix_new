@@ -293,21 +293,21 @@ class basic_CNN_5layer_multihead(nn.Module):
 
         self.features = (nn.Sequential(
             nn.Conv1d(in_channels, 32, kernel_size=3, stride=2, padding=1),
-            #nn.ReLU(),
+            nn.ReLU(),
             nn.Conv1d(32, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
-            nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
+            nn.Conv1d(64, 32, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
             nn.AdaptiveAvgPool1d(1),
             nn.Flatten(start_dim=1),
         ))
 
-        self.fc11 = nn.Linear(64, feature_dim)
-        self.fc12 = nn.Linear(64, feature_dim)
+        self.fc11 = nn.Linear(32, feature_dim)
+        self.fc12 = nn.Linear(32, feature_dim)
         self.fc13 = nn.Linear(64, feature_dim)
         self.classifier = nn.Linear(feature_dim, num_classes)
 
