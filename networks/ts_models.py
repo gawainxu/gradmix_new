@@ -300,15 +300,15 @@ class basic_CNN_5layer_multihead(nn.Module):
             nn.ReLU(),
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
-            nn.Conv1d(64, 32, kernel_size=3, stride=2, padding=1),
-            nn.ReLU(),
+            #nn.Conv1d(64, 32, kernel_size=3, stride=2, padding=1),
+            #nn.ReLU(),
             nn.AdaptiveAvgPool1d(1),
             nn.Flatten(start_dim=1),
         ))
 
-        self.fc11 = nn.Linear(32, feature_dim)
-        self.fc12 = nn.Linear(32, feature_dim)
-        self.fc13 = nn.Linear(32, feature_dim)
+        self.fc11 = nn.Linear(64, feature_dim)
+        self.fc12 = nn.Linear(64, feature_dim)
+        self.fc13 = nn.Linear(64, feature_dim)
         self.classifier = nn.Linear(feature_dim, num_classes)
 
     def encode(self, x, normalize=False):
