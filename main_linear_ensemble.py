@@ -12,7 +12,7 @@ from util import AverageMeter
 from util import adjust_learning_rate, warmup_learning_rate, accuracy
 from util import set_optimizer, save_model
 from networks.ts_models import LinearClassifier, basic_CNN_multihead
-from networks.ts.models import basic_CNN_4layer_multihead, basic_CNN_5layer_multihead, basic_CNN_wide_multihead
+from networks.ts_models import basic_CNN_4layer_multihead, basic_CNN_5layer_multihead, basic_CNN_wide_multihead
 from networks.resnet_big import SupConResNet_MultiHead_remix
 from networks.resnet_multi import SupConResNet_MultiHead
 from datautil import osr_splits_inliers
