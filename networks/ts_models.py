@@ -299,6 +299,7 @@ class basic_CNN_5layer_multihead(nn.Module):
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
+            nn.ReLU(),
             nn.Conv1d(64, 64, kernel_size=3, stride=2, padding=1),
             nn.ReLU(),
             nn.AdaptiveAvgPool1d(1),
