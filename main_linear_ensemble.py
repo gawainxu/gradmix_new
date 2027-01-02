@@ -11,7 +11,8 @@ import torch.backends.cudnn as cudnn
 from util import AverageMeter
 from util import adjust_learning_rate, warmup_learning_rate, accuracy
 from util import set_optimizer, save_model
-from networks.ts_models import LinearClassifier, basic_CNN_multihead, basic_CNN_4layer_multihead, basic_CNN_5layer_multihead
+from networks.ts_models import LinearClassifier, basic_CNN_multihead
+from networks.ts.models import basic_CNN_4layer_multihead, basic_CNN_5layer_multihead, basic_CNN_wide_multihead
 from networks.resnet_big import SupConResNet_MultiHead_remix
 from networks.resnet_multi import SupConResNet_MultiHead
 from datautil import osr_splits_inliers
@@ -113,6 +114,8 @@ def set_model(opt):
         model = basic_CNN_4layer_multihead(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
     elif opt.model == "basic_cnn_5layer_multi":
          model = basic_CNN_5layer_multihead(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
+    elif opt.model == "basic_cnn_wide_multi":
+         model = basic_CNN_wide_multihead(feature_dim=opt.feat_dim, in_channels=opt.num_channels)
     elif opt.model == "resnet_multi":
         if torch.cuda.device_count() > 1:
             model = SupConResNet_MultiHead_remix(output_dim=opt.out_dim, feat_dim=opt.feat_dim,
