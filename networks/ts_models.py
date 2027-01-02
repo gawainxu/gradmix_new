@@ -308,7 +308,7 @@ class basic_CNN_5layer_multihead(nn.Module):
 
         self.fc11 = nn.Linear(32, feature_dim)
         self.fc12 = nn.Linear(32, feature_dim)
-        self.fc13 = nn.Linear(64, feature_dim)
+        self.fc13 = nn.Linear(32, feature_dim)
         self.classifier = nn.Linear(feature_dim, num_classes)
 
     def encode(self, x, normalize=False):
